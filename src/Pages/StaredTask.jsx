@@ -1,5 +1,5 @@
 import React from 'react'
-import Container from '@/Component/conatiner/container'
+import Container from '@/Component/conatiner/Container'
 import StarredTodo from '@/Component/StarredTodo'
 
 function StaredTask() {
