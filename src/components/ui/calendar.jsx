@@ -14,6 +14,8 @@ function Calendar({
   return (
     (<DayPicker
       showOutsideDays={showOutsideDays}
+      captionLayout="buttons"
+      disabled={{ before: new Date() }}
       className={cn("p-3", className)}
       classNames={{
         months: "flex flex-col sm:flex-row space-y-4 sm:space-x-4 sm:space-y-0",

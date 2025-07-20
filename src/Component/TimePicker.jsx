@@ -2,64 +2,27 @@ import dayjs from 'dayjs';
 import { DemoContainer, DemoItem } from '@mui/x-date-pickers/internals/demo';
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
-import { useState, useEffect } from 'react';
 import { StaticTimePicker } from '@mui/x-date-pickers/StaticTimePicker';
 import { ThemeProvider } from '@mui/material/styles';
 import CssBaseline from '@mui/material/CssBaseline';
-import { useTheme } from '@/components/theme-provider';
-import { createTheme } from '@mui/material/styles';
+import useThemeMUI from '@/hooks/useThemeMUI';
 
-export default function ResponsiveTimePickers() {
-  const { theme } = useTheme();
-  const [resolvedTheme, setResolvedTheme] = useState(null);
+export default function ResponsiveTimePickers({ time, setTime }) {
+  const theme = useThemeMUI()
+  console.log(theme,'time');
+  const value = typeof time === 'string' ? dayjs(time, 'HH:mm') : time;
 
-  useEffect(() => {
-    if (theme === "system") {
-      const isDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-      setResolvedTheme(isDark ? "dark" : "light");
-    } else {
-      setResolvedTheme(theme);
-    }
-  }, [theme]);
+  const handleAccept = (value) => {
+    setTime(value); 
+  };
 
-  if (!resolvedTheme) {
-    return null; // or a loading spinner
-  }
+  const handleClose = () => {
+    setTime(null); 
+  };
 
-  let clockTheme;
-  if (theme === 'dark') {
-    clockTheme = createTheme({
-      palette: {
-        mode: 'dark',
-        background: {
-          paper: '#121212', // Dark mode paper color
-        },
-      },
-    });
-  } else if (theme === 'system') {
-    clockTheme = createTheme({
-      palette: {
-        mode: resolvedTheme,
-        background: {
-          paper: resolvedTheme === 'dark' ? '#121212' : '#ffffff', // Dynamic paper color
-        },
-      },
-    });
-  } else {
-    clockTheme = createTheme({
-      palette: {
-        mode: 'light',
-        background: {
-          paper: '#ffffff', // Light mode paper color
-        },
-      },
-    });
-  }
-
-  console.log('Clock Theme:', clockTheme); // Debugging
 
   return (
-    <ThemeProvider theme={clockTheme}>
+    <ThemeProvider theme={theme}>
       <CssBaseline /> {/* Moved here */}
       <LocalizationProvider dateAdapter={AdapterDayjs}>
         <DemoContainer
@@ -71,7 +34,11 @@ export default function ResponsiveTimePickers() {
           ]}
         >
           <DemoItem>
-            <StaticTimePicker defaultValue={dayjs('2022-04-17T15:30')} />
+            <StaticTimePicker onAccept={handleAccept}
+              displayStaticWrapperAs="desktop"
+              value={value || null}
+              onChange={(value) => setTime(value)}
+              defaultValue={value ? value : dayjs(`${new Date()}`)} />
           </DemoItem>
         </DemoContainer>
       </LocalizationProvider>

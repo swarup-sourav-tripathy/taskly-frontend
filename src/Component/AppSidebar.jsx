@@ -1,10 +1,5 @@
-import { Calendar, Home, User, Star, MenuSquareIcon, Menu, LockIcon, Cake, Heart, ListTodo, Workflow } from "lucide-react"
-import { useSidebar } from "@/components/ui/sidebar"
-import { useState } from "react"
-import { ChevronDown, ChevronUp } from "lucide-react"
+import { Calendar, Home, User, Star, MenuSquareIcon, Menu, LockIcon, ListTodoIcon, Cake, Heart, ListTodo, Workflow } from "lucide-react"
 import { NavLink } from "react-router-dom"
-import { ChevronsDownUpIcon } from "lucide-react"
-
 import {
   Sidebar,
   SidebarContent,
@@ -18,9 +13,9 @@ import {
   SidebarHeader,
   SidebarFooter,
 } from "@/components/ui/sidebar"
+import { Sheet, SheetContent } from "@/components/ui/sheet"
 
 import { useUser, UserButton, SignedIn } from "@clerk/clerk-react"
-
 import {
   Accordion,
   AccordionContent,
@@ -36,6 +31,11 @@ const items = [
     icon: Home,
   },
   {
+    title: "Task",
+    url: "/todo",
+    icon: ListTodoIcon,
+  },
+  {
     title: "Calendar",
     url: "/calendar",
     icon: Calendar,
@@ -46,36 +46,36 @@ const items = [
     icon: User,
   },
   {
-    title: "Stared Task",
-    url: "/staredtask",
+    title: "Starred Task",
+    url: "/starredtask",
     icon: Star,
   },
 ]
 
-const dropDownMenuItems = [
+export const category = [
   {
-    title: "All",
-    url: "/category/allTodo",
+    title: "General",
+    url: "/category/general",
     icon: ListTodo,
   },
   {
     title: "Work",
-    url: "/category/workTodo",
+    url: "/category/work",
     icon: Workflow,
   },
   {
     title: "Personal",
-    url: "/category/personalTodo",
+    url: "/category/personal",
     icon: LockIcon,
   },
   {
     title: "Wishlist",
-    url: "/category/wishlistTodo",
+    url: "/category/wishlist",
     icon: Heart,
   },
   {
     title: "Birthday",
-    url: "/category/birthdayTodo",
+    url: "/category/birthday",
     icon: Cake,
   },
 ]
@@ -83,10 +83,9 @@ const dropDownMenuItems = [
 export function AppSidebar() {
   const { user } = useUser();
 
-
   return (
-
-    <Sidebar variant="sidebar" className="bg-gray-100 dark:bg-gray-900 text-gray-900 dark:text-gray-100">
+    
+    <Sidebar variant="sidebar" className="bg-gray-100 bg-card md:dark:bg-gray-900 text-gray-900 md:dark:text-gray-100">
       <SidebarContent>
         {/* Logo Section */}
         <SidebarGroupLabel className="bg-gradient-to-br from-blue-500 to-emerald-500 bg-cover bg-center rounded-none h-[8rem] font-bold text-3xl text-white flex items-center justify-center shadow-md">
@@ -94,15 +93,7 @@ export function AppSidebar() {
         </SidebarGroupLabel>
 
         {/* Header Menu */}
-        <SidebarHeader>
-          <SidebarMenu>
-            <SidebarMenuItem>
-              <SidebarGroupLabel className="font-bold h-full w-full text-lg bg-gradient-to-r from-blue-500 to-blue-700 dark:from-blue-600 dark:to-blue-800 text-white py-2 px-4 rounded-md shadow-md">
-                <Menu className="mr-2" /> Menu
-              </SidebarGroupLabel>
-            </SidebarMenuItem>
-          </SidebarMenu>
-        </SidebarHeader>
+        
 
         {/* Sidebar Menu Items */}
         <SidebarGroup>
@@ -144,7 +135,7 @@ export function AppSidebar() {
                       </div>
                     </AccordionTrigger>
                     <AccordionContent className="space-y-2 ">
-                      {dropDownMenuItems.map((item) => (
+                      {category.map((item) => (
                         <NavLink
                           key={item.title}
                           to={item.url}

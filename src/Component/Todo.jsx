@@ -2,150 +2,103 @@ import React from 'react'
 import { useState, useEffect } from 'react'
 import TodoForm from './TodoForm'
 import TodoItem from './TodoItem'
-import { TodoProvider } from '@/Contexts'
 import Container from './conatiner/Container'
 import { DndContext, KeyboardSensor, PointerSensor, TouchSensor, closestCorners, useSensor, useSensors } from '@dnd-kit/core'
 import { arrayMove, SortableContext, sortableKeyboardCoordinates, verticalListSortingStrategy } from '@dnd-kit/sortable'
-import {
-    Dialog,
-    DialogContent,
-    DialogDescription,
-    DialogHeader,
-    DialogTitle,
-    DialogTrigger,
-} from "@/components/ui/dialog"
-
-
+import { useTheme } from '@emotion/react'
+import useDrag from '@/hooks/useDragServer'
+import useToken from '@/hooks/useToken'
+import { useTodoManager } from '@/hooks/useTodoManager'
+import { useToast } from '@/hooks/use-toast'
+import { Skeleton } from '@/components/ui/skeleton'
+import { useTodoOperations } from '@/hooks/useTodoOperation'
 
 function Todo() {
-    const [todos, setTodos] = useState([])
+    const [isLoading, setIsLoading] = useState(false);
+    const [lastValidState, setLastValidState] = useState([]);
+    const { getToken } = useToken();
+    const { theme } = useTheme();
+    const { toast } = useToast();
 
-    const [tasks, setTasks] = useState([
-        { id: 1, todo: "Todo 1", completed: false },
-        { id: 2, todo: "Todo 2", completed: false },
-        { id: 3, todo: "Todo 3", completed: false },
-        { id: 4, todo: "Todo 4", completed: false },
-    ])
-
-    const addTodo = (todo) => {
-        setTodos((prev) => [...prev, { id: Date.now(), ...todo }])
-    }
-
-    const updateTodo = (id, todo) => {
-        setTodos((prev) => prev.map((prevTodo) => (prevTodo.id === id ? todo : prevTodo)))
-    }
-
-    const deleteTodo = (id) => {
-        setTodos((prev) => prev.filter((todo) => todo.id !== id))
-    }
-
-    const toggleComplete = (id) => {
-        setTodos((prev) => prev.map((prevTodo) => prevTodo.id === id ? { ...prevTodo, completed: !prevTodo.completed } : prevTodo))
-    }
+    const {
+        todos = [],
+        loading,
+        error,
+        refreshTodos,
+    } = useTodoManager(getToken);
 
     useEffect(() => {
-
-        const todos = JSON.parse(localStorage.getItem("Todos"))
-        // console.log(todos);
-        // console.log(typeof todos);
-        if (todos && Object.keys(todos).length > 0) {
-            setTodos(todos)
+        if (todos.length > 0 && lastValidState.length === 0) {
+            setLastValidState(todos);
         }
-    }, [])
+    }, [todos]);
 
+    const { optimisticTodos, setOptimisticTodos } = useTodoOperations(getToken, todos, refreshTodos)
 
-    useEffect(() => {
-        localStorage.setItem("Todos", JSON.stringify(todos))
-    }, [todos])
-
-    const getTodoPos = (id) => {
-        const pos = tasks.findIndex((todo) => todo.id === id)
-
-        return pos;
-    }
-
-    const handleDragEnd = (event) => {
-        const { active, over } = event
-
-        if (active.id === over.id) return;
-        setTasks((tasks) => {
-            const originalPos = getTodoPos(active.id)
-            const newPos = getTodoPos(over.id)
-
-            return arrayMove(tasks, originalPos, newPos);
-        })
-
-    }
-
-    const sensors = useSensors(
-        useSensor(PointerSensor),
-        useSensor(TouchSensor, {
-            activationConstraint: {
-                delay: 250, // Delay before dragging starts (in milliseconds)
-                tolerance: 5, // Tolerance for touch movement (in pixels)
-            },
-        }),
-        useSensor(KeyboardSensor, {
-            coordinateGetter: sortableKeyboardCoordinates,
-        })
+    const { handleDragEnd, sensors, updating } = useDrag(
+        'todo',
+        getToken,
+        null,
+        optimisticTodos,
+        setOptimisticTodos,
+        lastValidState,
+        setLastValidState
     );
 
-    // const sensors = useSensors(
-    //     useSensor(PointerSensor),
-    //     useSensor(TouchSensor, {
-    //         activationConstraint: {
-    //             delay: 250, // Long press delay for touch
-    //             tolerance: 5, // Small movement before dragging
-    //         },
-    //     }),
-    //     useSensor(KeyboardSensor, {
-    //         coordinateGetter: sortableKeyboardCoordinates,
-    //     })
-    // );
+    useEffect(() => {
+        if (todos.length > 0) {
+            setOptimisticTodos(todos);
+        }
+    }, [todos]);
+
+    console.log(todos, "todos from todo manager");
+    console.log(optimisticTodos, "optimistic todos from todo operations");
+
+
+
+    useEffect(() => {
+        setIsLoading((loading && !todos.length));
+    }, [loading, todos.length]);
+
+    useEffect(() => {
+        if (error) {
+            toast({
+                title: "Error",
+                description: error,
+                variant: "destructive",
+            });
+        }
+    }, [error]);
 
     return (
-        <div>
-            <TodoProvider value={{ todos, addTodo, updateTodo, deleteTodo, toggleComplete }}>
-                <div className="bg-[#172842] min-h-screen py-8">
-                    <div className="w-full max-w-2xl mx-auto px-4 py-3 text-white">
-                        <h1 className="text-2xl font-bold text-center mb-8 mt-2">Manage Your Todos</h1>
-                        <div className="flex flex-wrap gap-y-3">
-                            <DndContext sensors={sensors} onDragEnd={handleDragEnd} collisionDetection={closestCorners}>
-                                <SortableContext items={tasks} strategy={verticalListSortingStrategy}>
-                                    {tasks.map((todo) => (
-                                        <div key={todo.id}>
-                                            <Dialog>
-                                                <DialogTrigger asChild>
-                                                    <div tabIndex={0} className="md:w-[650px] hover:cursor-pointer">
-                                                        <TodoItem todo={todo} />
-                                                    </div>
-                                                </DialogTrigger>
-                                                <DialogContent>
-                                                    <DialogHeader>
-                                                        <DialogTitle>Are you absolutely sure?</DialogTitle>
-                                                        <DialogDescription>
-                                                            This action cannot be undone. This will permanently delete your account
-                                                            and remove your data from our servers.
-                                                        </DialogDescription>
-                                                    </DialogHeader>
-                                                </DialogContent>
-                                            </Dialog>
-                                        </div>
-                                    ))}
-                                </SortableContext>
-                            </DndContext>
-                            <TodoForm />
-                        </div>
+        <div className={`${theme === "dark" ? "dark" : ""}`}>
+            <div className="bg-[#f0f0f0] dark:bg-[#203a74] h-full min-h-screen py-4 sm:py-6 lg:py-8 transition-colors">
+                <div className="w-full max-w-sm sm:max-w-lg md:max-w-2xl lg:max-w-4xl xl:max-w-5xl mx-auto px-3 sm:px-4 lg:px-6 py-2 sm:py-3 text-gray-900 dark:text-white">
+                    <h1 className="text-lg sm:text-xl md:text-2xl lg:text-3xl font-bold text-center mb-4 sm:mb-6 lg:mb-8 mt-1 sm:mt-2">
+                        Manage Your Tasks
+                    </h1>
+                    <div className="flex flex-wrap justify-center items-center gap-y-2 sm:gap-y-3">
+                        <DndContext sensors={sensors} onDragEnd={handleDragEnd} collisionDetection={closestCorners}>
+                            <SortableContext items={optimisticTodos} strategy={verticalListSortingStrategy}>
+                                {
+                                    isLoading ? <>
+                                        <Skeleton className="md:h-[40px] md:w-[600px] h-[80px] w-[600px] rounded-md" />
+                                        <Skeleton className="md:h-[40px] md:w-[600px] h-[80px] w-[600px] rounded-md" />
+                                        <Skeleton className="md:h-[40px] md:w-[600px] h-[80px] w-[600px] rounded-md" />
+                                        <Skeleton className="md:h-[40px] md:w-[600px] h-[80px] w-[600px] rounded-md" />
+                                        <Skeleton className="md:h-[40px] md:w-[600px] h-[80px] w-[600px] rounded-md" />
+                                    </>
+                                        : optimisticTodos.map((todo) => <TodoItem key={todo.id} initialTodos={todos} refreshTodos={refreshTodos} todo={todo} />)
+                                }
+                            </SortableContext>
+                        </DndContext>
+                        <TodoForm todos={todos} refreshTodos={refreshTodos} />
                     </div>
                 </div>
-            </TodoProvider>
+            </div>
         </div>
     )
 }
 
-{/* <DndContext sensors={sensors} onDragEnd={handleDragEnd} collisionDetection={closestCorners}>
-<SortableContext items={tasks} strategy={verticalListSortingStrategy}> */}
-// </SortableContext>
-// </DndContext>
 
 export default Todo

@@ -13,18 +13,21 @@ const BreadcrumbList = React.forwardRef(({ className, ...props }, ref) => (
   <ol
     ref={ref}
     className={cn(
-      "flex flex-wrap items-center gap-1.5 break-words text-sm text-muted-foreground sm:gap-2.5",
+      "flex flex-nowrap items-center gap-1 sm:gap-2 text-xs sm:text-sm text-muted-foreground",
       className
     )}
-    {...props} />
+    {...props}
+  />
 ))
+
 BreadcrumbList.displayName = "BreadcrumbList"
 
 const BreadcrumbItem = React.forwardRef(({ className, ...props }, ref) => (
   <li
     ref={ref}
-    className={cn("inline-flex items-center gap-1.5", className)}
-    {...props} />
+    className={cn("inline-flex items-center gap-1 sm:gap-2 shrink-0", className)}
+    {...props}
+  />
 ))
 BreadcrumbItem.displayName = "BreadcrumbItem"
 
@@ -59,8 +62,9 @@ const BreadcrumbSeparator = ({
   <li
     role="presentation"
     aria-hidden="true"
-    className={cn("[&>svg]:w-3.5 [&>svg]:h-3.5", className)}
-    {...props}>
+    className={cn("[&>svg]:w-3 [&>svg]:h-3 sm:[&>svg]:w-4 sm:[&>svg]:h-4 text-gray-400", className)}
+    {...props}
+  >
     {children ?? <ChevronRight />}
   </li>
 )

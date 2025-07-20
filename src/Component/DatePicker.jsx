@@ -17,10 +17,12 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select"
+import { PopoverClose } from "@radix-ui/react-popover"
 
-export function DatePickerWithPresets() {
-  const [date, setDate] = React.useState()
-
+export function DatePickerWithPresets({date , setDate}) {
+  console.log(date , "dt");
+  
+  
   return (
     <Popover>
       <PopoverTrigger asChild>
