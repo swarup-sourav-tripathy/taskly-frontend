@@ -1,6 +1,6 @@
 import React from 'react'
 import Todo from '@/Component/Todo'
-import Container from '@/Component/conatiner/Container'
+import Container from '@/Component/conatiner/container'
 
 export default function Home() {
     return (

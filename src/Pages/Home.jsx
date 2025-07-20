@@ -1,8 +1,6 @@
 import React from 'react'
-import Todo from '@/Component/Todo'
-import Container from '@/Component/conatiner/Container'
+import Container from '@/Component/conatiner/container'
 import { useTheme } from "@/components/theme-provider"
-import { Link } from 'react-router-dom'
 
 export default function Home() {
     const { theme } = useTheme()
