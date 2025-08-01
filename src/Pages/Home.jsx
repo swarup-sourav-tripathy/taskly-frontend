@@ -1,6 +1,7 @@
 import React from 'react'
 import Container from '@/Component/conatiner/container'
 import { useTheme } from "@/components/theme-provider"
+import { Button } from '@/components/ui/button'
 
 export default function Home() {
     const { theme } = useTheme()
@@ -19,8 +20,23 @@ export default function Home() {
                             <h2 className="text-4xl font-extrabold">Organize Your Day Effortlessly</h2>
                             <p className="mt-4 text-lg">Stay on top of your tasks with Taskly.</p>
                             <div className="mt-6 space-x-4 flex items-center justify-center">
-                               <img src='/images-removebg-preview.png' className='w-[5rem] h-[5rem]' />
+                                <img src='/images-removebg-preview.png' className='w-[5rem] h-[5rem]' />
                             </div>
+                            <a href={'https://swarup-sourav-tripathy.github.io/privacy-policy'}>
+                                <Button className=" mt-5
+    px-8 py-3.5 
+    text-base font-semibold text-white
+    bg-indigo-600 hover:bg-indigo-700
+    rounded-xl
+    shadow-lg hover:shadow-xl
+    transform hover:-translate-y-0.5
+    transition-all duration-300
+    focus:outline-none focus:ring-4 focus:ring-indigo-500/30
+                            ">
+                                    Learn More
+                                </Button>
+                            </a>
+
                         </section>
 
                         {/* Features Section */}

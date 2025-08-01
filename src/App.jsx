@@ -22,13 +22,14 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { useTheme } from "@/components/theme-provider"
-
+import { useTodoNotifications } from "./hooks/useTodoNotification";
 
 function App() {
 
   const { setTheme } = useTheme()
   const [open, setOpen] = useState(true);
   const { user } = useUser();
+  useTodoNotifications();
 
   return (
     <>
