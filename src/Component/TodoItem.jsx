@@ -42,6 +42,7 @@ import DateTimePickerIcon from "./DataAndTimeIcon";
 import axios from "axios";
 import useDragLocal from "@/hooks/useDragLocal";
 import { SubTodoProvider } from "@/Contexts";
+import { API_BASE_URL } from "@/lib/constant";
 
 function TodoItem({ todo, initialTodos, refreshTodos }) {
     const [isTodoEditable, setIsTodoEditable] = useState(false)
@@ -121,7 +122,7 @@ function TodoItem({ todo, initialTodos, refreshTodos }) {
             console.log("Token obtained:", token ? "✓" : "✗");
             console.log("Making API request with todo:", todoMsg);
 
-            const response = await axios.post('/api/v1/taskly/todo/suggestsubtodo', {
+            const response = await axios.post(`${API_BASE_URL}/api/v1/taskly/todo/suggestsubtodo`, {
                 todo: todoMsg.trim()
             }, {
                 headers: {

@@ -62,6 +62,7 @@ import dayjs from "dayjs";
 import useToken from "@/hooks/useToken";
 import { useTodoOperations } from "@/hooks/useTodoOperation";
 import { Skeleton } from "@/components/ui/skeleton";
+import { API_BASE_URL } from "@/lib/constant";
 
 function TodoForm({ todos, refreshTodos, categorytype, starredTask }) {
     const [todo, setTodo] = useState('')
@@ -108,7 +109,7 @@ function TodoForm({ todos, refreshTodos, categorytype, starredTask }) {
             console.log("Token obtained:", token ? "✓" : "✗");
             console.log("Making API request with todo:", todo);
 
-            const response = await axios.post('/api/v1/taskly/todo/suggestsubtodo', {
+            const response = await axios.post(`${API_BASE_URL}/api/v1/taskly/todo/suggestsubtodo`, {
                 todo: todo.trim()
             }, {
                 headers: {

@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback } from "react";
 import axios from "axios";
+import { API_BASE_URL } from "@/lib/constant";
 
 export const useTodoManager = (getToken) => {
   const [todos, setTodos] = useState([]);
@@ -12,7 +13,7 @@ export const useTodoManager = (getToken) => {
     setError(null);
     try {
       const token = await getToken();
-      const response = await axios.get("/api/v1/taskly/todo/get-todos", {
+      const response = await axios.get(`${API_BASE_URL}/api/v1/taskly/todo/get-todos`, {
         headers: { Authorization: `Bearer ${token}` },
       });
 

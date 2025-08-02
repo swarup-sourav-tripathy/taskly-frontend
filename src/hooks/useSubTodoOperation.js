@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import axios from "axios";
+import { API_BASE_URL } from "@/lib/constant";
 
 export const useSubTodoOperations = (
   getToken,
@@ -46,7 +47,7 @@ export const useSubTodoOperations = (
       if (!getToken) console.warn("Token is missing!");
       const token = await getToken();
       const response = await axios.post(
-        "/api/v1/taskly/subtodo/add-subtodo",
+        `${API_BASE_URL}/api/v1/taskly/subtodo/add-subtodo`,
         {
           subtodo: {
             id: tempId,
@@ -83,7 +84,7 @@ export const useSubTodoOperations = (
       if (!getToken) console.warn("Token is missing!");
       const token = await getToken();
       const response = await axios.post(
-        `/api/v1/taskly/subtodo/add-subtodos/${todoId}`,
+        `${API_BASE_URL}/api/v1/taskly/subtodo/add-subtodos/${todoId}`,
         {
           subtodos,
         },
@@ -112,7 +113,7 @@ export const useSubTodoOperations = (
       if (!getToken) console.warn("Token is missing!");
       const token = await getToken();
       await axios.put(
-        `/api/v1/taskly/subtodo/edit-subtodo/${todoId}/subtodo-${subtodoId}`,
+        `${API_BASE_URL}/api/v1/taskly/subtodo/edit-subtodo/${todoId}/subtodo-${subtodoId}`,
         { title },
         { headers: { Authorization: `Bearer ${token}` } }
       );
@@ -137,7 +138,7 @@ export const useSubTodoOperations = (
       setDoingState("delete", subtodoId, true);
       const token = await getToken();
       await axios.delete(
-        `/api/v1/taskly/subtodo/delete-subtodo/${todoId}/subtodo-${subtodoId}`,
+        `${API_BASE_URL}/api/v1/taskly/subtodo/delete-subtodo/${todoId}/subtodo-${subtodoId}`,
         {
           headers: { Authorization: `Bearer ${token}` },
         }
@@ -166,7 +167,7 @@ export const useSubTodoOperations = (
       setDoingState("toggle", subtodoId, true);
       const token = await getToken();
       await axios.put(
-        `/api/v1/taskly/subtodo/toggle-subtodo/${todoId}/subtodo-${subtodoId}`,
+        `${API_BASE_URL}/api/v1/taskly/subtodo/toggle-subtodo/${todoId}/subtodo-${subtodoId}`,
         { completionStatus: updatedStatus },
         { headers: { Authorization: `Bearer ${token}` } }
       );

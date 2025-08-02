@@ -15,6 +15,7 @@ import {
 } from "@dnd-kit/core";
 import { arrayMove, sortableKeyboardCoordinates } from "@dnd-kit/sortable";
 import axios from "axios";
+import { API_BASE_URL } from "@/lib/constant";
 
 function useDrag(
   type,
@@ -48,7 +49,7 @@ function useDrag(
           console.log(todosToUpdate, "tpDEOB");
           const token = await getToken();
           await axios.put(
-            `/api/v1/taskly/${type}/maintain-order`,
+            `${API_BASE_URL}/api/v1/taskly/${type}/maintain-order`,
             { subtodos: todosToUpdate, todoId },
             { headers: { Authorization: `Bearer ${token}` } }
           );
@@ -58,7 +59,7 @@ function useDrag(
           console.log("ok2");
           const token = await getToken();
           await axios.put(
-            `/api/v1/taskly/${type}/maintain-order`,
+            `${API_BASE_URL}/api/v1/taskly/${type}/maintain-order`,
             { todos: todosToUpdate },
             { headers: { Authorization: `Bearer ${token}` } }
           );

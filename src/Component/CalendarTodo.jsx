@@ -10,6 +10,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { DndContext, KeyboardSensor, PointerSensor, TouchSensor, closestCorners, useSensor, useSensors } from '@dnd-kit/core'
 import { arrayMove, SortableContext, sortableKeyboardCoordinates, verticalListSortingStrategy } from '@dnd-kit/sortable'
 import useDrag from '@/hooks/useDragServer'
+import { API_BASE_URL } from '@/lib/constant';
 
 export default function CalendarTodo() {
     const [loading, setLoading] = useState(false)
@@ -30,7 +31,7 @@ export default function CalendarTodo() {
         try {
             setLoading(true)
             const token = await getToken()
-            const response = await axios.get(`/api/v1/taskly/todo/uncompletedtododate?date=${dateString}`,
+            const response = await axios.get(`${API_BASE_URL}/api/v1/taskly/todo/uncompletedtododate?date=${dateString}`,
                 { headers: { Authorization: `Bearer ${token}` } }
             )
             const fetchedTasks = response.data.data
@@ -76,7 +77,7 @@ export default function CalendarTodo() {
         if (selectedDateString) {
             try {
                 const token = await getToken()
-                const response = await axios.get(`/api/v1/taskly/todo/uncompletedtododate?date=${selectedDateString}`,
+                const response = await axios.get(`${API_BASE_URL}/api/v1/taskly/todo/uncompletedtododate?date=${selectedDateString}`,
                     { headers: { Authorization: `Bearer ${token}` } }
                 )
                 const updatedTasks = response.data.data

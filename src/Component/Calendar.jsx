@@ -11,6 +11,7 @@ import { useToast } from '@/hooks/use-toast';
 import useToken from '@/hooks/useToken';
 import useThemeMUI from '@/hooks/useThemeMUI';
 import { ThemeProvider } from '@mui/material/styles';
+import { API_BASE_URL } from '@/lib/constant';
 
 function ServerDay(props) {
     const { uncompletedDays = [], day, outsideCurrentMonth, onDayClick, ...other } = props;
@@ -56,7 +57,7 @@ export default function TodoCalendar({ onDateClick, refreshTrigger, onMonthChang
             const year = date.year();
             const month = date.month() + 1;
             const token = await getToken()
-            const response = await axios.get(`/api/v1/taskly/todo/uncompletedtododate?year=${year}&month=${month}`,
+            const response = await axios.get(`${API_BASE_URL}/api/v1/taskly/todo/uncompletedtododate?year=${year}&month=${month}`,
                 { headers: { Authorization: `Bearer ${token}` } }
             );
             const todos = response.data.data;

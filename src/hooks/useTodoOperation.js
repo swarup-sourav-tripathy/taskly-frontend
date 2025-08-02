@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import axios from "axios";
+import { API_BASE_URL } from "@/lib/constant";
 
 export const useTodoOperations = (getToken, initialTodos, refreshTodos) => {
   const [optimisticTodos, setOptimisticTodos] = useState(initialTodos);
@@ -57,7 +58,7 @@ export const useTodoOperations = (getToken, initialTodos, refreshTodos) => {
     try {
       const token = await getToken();
       const response = await axios.post(
-        "/api/v1/taskly/todo/add-todo",
+        `${API_BASE_URL}/api/v1/taskly/todo/add-todo`,
         {
           todo,
           date,
@@ -94,7 +95,7 @@ export const useTodoOperations = (getToken, initialTodos, refreshTodos) => {
       console.log(updatedStatus, "cp");
 
       await axios.put(
-        `/api/v1/taskly/todo/toggle-todo/${todoId}`,
+        `${API_BASE_URL}/api/v1/taskly/todo/toggle-todo/${todoId}`,
         { completionStatus: updatedStatus },
         {
           headers: { Authorization: `Bearer ${token}` },
@@ -120,7 +121,7 @@ export const useTodoOperations = (getToken, initialTodos, refreshTodos) => {
       setWaitingState("update", todoId, true);
       const token = await getToken();
       await axios.put(
-        `/api/v1/taskly/todo/edit-todo`,
+        `${API_BASE_URL}/api/v1/taskly/todo/edit-todo`,
         { title, todoId },
         { headers: { Authorization: `Bearer ${token}` } }
       );
@@ -156,7 +157,7 @@ export const useTodoOperations = (getToken, initialTodos, refreshTodos) => {
       const token = await getToken();
 
       await axios.put(
-        `/api/v1/taskly/todo/update-todotime/${todoId}`,
+        `${API_BASE_URL}/api/v1/taskly/todo/update-todotime/${todoId}`,
         {
           date,
           time,
@@ -201,7 +202,7 @@ export const useTodoOperations = (getToken, initialTodos, refreshTodos) => {
       const token = await getToken();
 
       await axios.put(
-        `/api/v1/taskly/todo/update-todocategory/${todoId}`,
+        `${API_BASE_URL}/api/v1/taskly/todo/update-todocategory/${todoId}`,
         {
           category: categories,
         },
@@ -228,7 +229,7 @@ export const useTodoOperations = (getToken, initialTodos, refreshTodos) => {
     try {
       setWaitingState("delete", todoId, true);
       const token = await getToken();
-      await axios.delete(`/api/v1/taskly/todo/delete-todo/${todoId}`, {
+      await axios.delete(`${API_BASE_URL}/api/v1/taskly/todo/delete-todo/${todoId}`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       refreshTodos();
@@ -252,7 +253,7 @@ export const useTodoOperations = (getToken, initialTodos, refreshTodos) => {
       setWaitingState("star", todoId, true);
       const token = await getToken();
       await axios.put(
-        "/api/v1/taskly/todo/starred-todo",
+        `${API_BASE_URL}/api/v1/taskly/todo/starred-todo`,
         { starredTask: updatedStarredTask, todoId },
         { headers: { Authorization: `Bearer ${token}` } }
       );
@@ -271,7 +272,7 @@ export const useTodoOperations = (getToken, initialTodos, refreshTodos) => {
   const fetchStarredTodos = async () => {
     try {
       const token = await getToken();
-      const response = await axios.get("/api/v1/taskly/todo/getstarred-todos", {
+      const response = await axios.get(`${API_BASE_URL}/api/v1/taskly/todo/getstarred-todos`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       setStarredTodos(response.data.data);
@@ -287,7 +288,7 @@ export const useTodoOperations = (getToken, initialTodos, refreshTodos) => {
 
       const token = await getToken();
       const response = await axios.get(
-        `/api/v1/taskly/todo/getcategory-todos/${category}`,
+        `${API_BASE_URL}/api/v1/taskly/todo/getcategory-todos/${category}`,
         { headers: { Authorization: `Bearer ${token}` } }
       );
       console.log(response.data.data, "CAT");

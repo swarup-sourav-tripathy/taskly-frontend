@@ -7,6 +7,7 @@ import axios from 'axios'
 import useToken from '@/hooks/useToken'
 import { AxiosError } from 'axios'
 import { useToast } from '@/hooks/use-toast'
+import { API_BASE_URL } from '@/lib/constant'
 
 function UserPanel() {
     const { theme } = useTheme()
@@ -22,7 +23,7 @@ function UserPanel() {
     const fetchCompletedTodoCount = async () => {
         try {
             const token = await getToken()
-            const response = await axios.get(`/api/v1/taskly/todo/getcompletedtodo`,
+            const response = await axios.get(`${API_BASE_URL}/api/v1/taskly/todo/getcompletedtodo`,
                 { headers: { Authorization: `Bearer ${token}` } })
 
             console.log(response.data, "res");
@@ -46,7 +47,7 @@ function UserPanel() {
     const fetchNonCompletedTodoCount = async () => {
         try {
             const token = await getToken()
-            const response = await axios.get(`/api/v1/taskly/todo/getnoncompletedtodo`,
+            const response = await axios.get(`${API_BASE_URL}/api/v1/taskly/todo/getnoncompletedtodo`,
                 { headers: { Authorization: `Bearer ${token}` } })
 
             console.log(response.data, "res2");
