@@ -40,10 +40,7 @@ export const useTodoNotifications = () => {
         console.log("Setting up SSE connection for notifications...");
 
         eventSource = new EventSource(
-          `${API_BASE_URL}/api/v1/taskly/sse/notifications?token=${token}`,
-          {
-            withCredentials: true,
-          }
+          `${API_BASE_URL}/api/v1/taskly/sse/notifications?token=${token}`
         );
 
         eventSource.addEventListener("notification", (event) => {
