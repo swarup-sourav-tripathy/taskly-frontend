@@ -8,7 +8,7 @@ export default defineConfig({
     proxy: {
       "/api": "https://flipr-backend-1-4vbu.onrender.com",
     }
-  },
+  },        
 
   resolve: {
     alias: {
