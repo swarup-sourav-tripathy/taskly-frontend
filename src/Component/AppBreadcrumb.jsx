@@ -14,7 +14,8 @@ const routeLabels = {
     "/": "Home",
     "/calendar": "Calendar",
     "/user": "User",
-    "/starredtask": "Starred Task"
+    "/starredtask": "Starred Task",
+    "/todo":"Task"
 };
 
 const formatSegment = (segment) => {
