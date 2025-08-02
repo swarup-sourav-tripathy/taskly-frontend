@@ -13,6 +13,8 @@ export const useTodoManager = (getToken) => {
     setError(null);
     try {
       const token = await getToken();
+      console.log(API_BASE_URL,"url");
+      
       const response = await axios.get(`${API_BASE_URL}/api/v1/taskly/todo/get-todos`, {
         headers: { Authorization: `Bearer ${token}` },
       });
