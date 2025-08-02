@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { useUser } from "@clerk/clerk-react";
 import useToken from "./useToken";
+import { API_BASE_URL } from "@/lib/constant";
 
 export const useTodoNotifications = () => {
   const { user } = useUser();
@@ -39,7 +40,7 @@ export const useTodoNotifications = () => {
         console.log("Setting up SSE connection for notifications...");
 
         eventSource = new EventSource(
-          `https://taskly-backend-8hpr.onrender.com/api/v1/taskly/sse/notifications?token=${token}`,
+          `${API_BASE_URL}/api/v1/taskly/sse/notifications?token=${token}`,
           {
             withCredentials: true,
           }
