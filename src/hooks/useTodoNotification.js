@@ -39,7 +39,7 @@ export const useTodoNotifications = () => {
         console.log("Setting up SSE connection for notifications...");
 
         eventSource = new EventSource(
-          `http://localhost:8000/api/v1/taskly/sse/notifications?token=${token}`,
+          `https://taskly-backend-tau.vercel.app/api/v1/taskly/sse/notifications?token=${token}`,
           {
             withCredentials: true,
           }

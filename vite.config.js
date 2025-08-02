@@ -6,7 +6,7 @@ import react from "@vitejs/plugin-react";
 export default defineConfig({
   server: {
     proxy: {
-      "/api": "https://flipr-backend-1-4vbu.onrender.com",
+      "/api": "https://taskly-backend-tau.vercel.app",
     }
   },        
 
