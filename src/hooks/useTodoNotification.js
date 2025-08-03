@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { useUser } from "@clerk/clerk-react";
 import useToken from "./useToken";
+import { API_BASE_URL } from "@/lib/constant";
 
 export const useTodoNotifications = () => {
   const { user } = useUser();
@@ -17,7 +18,7 @@ export const useTodoNotifications = () => {
       if (!token) return console.error("No Clerk token available");
 
       const eventSource = new EventSource(
-        `http://localhost:8000/api/v1/taskly/sse/notifications?token=${token}`,
+        `${API_BASE_URL}/api/v1/taskly/sse/notifications?token=${token}`,
         {
           withCredentials: true,
         }
