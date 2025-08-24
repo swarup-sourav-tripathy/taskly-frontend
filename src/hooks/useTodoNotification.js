@@ -10,28 +10,40 @@ export const useTodoNotifications = () => {
   useEffect(() => {
     if (!user) return;
 
+    let eventSource;
+
     const setup = async () => {
+      // Request browser notification permission
       const permission = await Notification.requestPermission();
-      if (permission !== "granted") return;
+      if (permission !== "granted") {
+        console.warn("🚫 Notifications not granted");
+        return;
+      }
 
       const token = await getToken();
-      if (!token) return console.error("No Clerk token available");
+      if (!token) return console.error("❌ No Clerk token available");
 
-      const eventSource = new EventSource(
+      eventSource = new EventSource(
         `${API_BASE_URL}/api/v1/taskly/sse/notifications?token=${token}`,
-        {
-          withCredentials: true,
-        }
+        { withCredentials: true }
       );
 
-      console.log(eventSource,"evt");
-      
+      // Confirm connection
+      eventSource.addEventListener("connect", (event) => {
+        console.log("✅ SSE connected:", event.data);
+      });
 
+      // Handle notifications
       eventSource.addEventListener("notification", (event) => {
-        try {
-          const { notification } = JSON.parse(event.data);
+        console.log("📩 Raw SSE event:", event);
 
-          console.log("📩 Notification received:", notification);
+        try {
+          const parsed = JSON.parse(event.data);
+          console.log("📦 Parsed SSE data:", parsed);
+
+          const { notification } = parsed;
+
+          if (!notification) return;
 
           const notif = new Notification(notification.title, {
             body: notification.message,
@@ -52,10 +64,16 @@ export const useTodoNotifications = () => {
             setTimeout(() => notif.close(), notification.autoClose);
           }
         } catch (err) {
-          console.error("❌ Error in notification event handler:", err);
+          console.error("❌ Error in notification event handler:", event.data, err);
         }
       });
 
+      // Handle heartbeat
+      eventSource.addEventListener("heartbeat", (event) => {
+        console.log("💓 Heartbeat received:", event.data);
+      });
+
+      // Handle errors
       eventSource.onerror = (e) => {
         console.error("❌ SSE Error:", e);
         eventSource.close();
@@ -63,5 +81,12 @@ export const useTodoNotifications = () => {
     };
 
     setup();
+
+    return () => {
+      if (eventSource) {
+        console.log("🛑 Closing SSE connection");
+        eventSource.close();
+      }
+    };
   }, [user, getToken]);
 };
