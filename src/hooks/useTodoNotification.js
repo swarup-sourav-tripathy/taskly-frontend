@@ -45,11 +45,18 @@ export const useTodoNotifications = () => {
 
           if (!notification) return;
 
+          let tag;
+          if (notification.type === "system" || notification.type === "test") {
+            tag = `${notification.id}-${Date.now()}`;
+          } else {
+            tag = `${notification.id}-${notification.type}-${Date.now()}`;
+          }
+
           const notif = new Notification(notification.title, {
             body: notification.message,
+            tag,
             icon: "/images-removebg-preview.png",
             badge: "/images-removebg-preview.png",
-            tag: `${notification.id}-${notification.type}-${Date.now()}`,
             requireInteraction: notification.requireInteraction ?? false,
             silent: false,
           });
