@@ -49,7 +49,7 @@ export const useTodoNotifications = () => {
             body: notification.message,
             icon: "/images-removebg-preview.png",
             badge: "/images-removebg-preview.png",
-            tag: `${notification.id}-${notification.type}`,
+            tag: `${notification.id}-${notification.type}-${Date.now()}`,
             requireInteraction: notification.requireInteraction ?? false,
             silent: false,
           });
@@ -64,7 +64,11 @@ export const useTodoNotifications = () => {
             setTimeout(() => notif.close(), notification.autoClose);
           }
         } catch (err) {
-          console.error("❌ Error in notification event handler:", event.data, err);
+          console.error(
+            "❌ Error in notification event handler:",
+            event.data,
+            err
+          );
         }
       });
 
