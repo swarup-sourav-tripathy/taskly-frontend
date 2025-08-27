@@ -40,7 +40,7 @@ export const useTodoNotifications = () => {
         });
 
         // Send subscription to backend
-        await fetch(`${API_BASE_URL}/api/v1/push/subscribe?token=${token}`, {
+        await fetch(`${API_BASE_URL}/api/v1/taskly/push/subscribe?token=${token}`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(subscription),
