@@ -1,30 +1,34 @@
 self.addEventListener("push", (event) => {
+  console.log("[SW] Push event received:", event);
+
   let data = {};
-  if (event.data) {
-    const textData = event.data.text();
-    try {
-      // Try parse JSON if payload looks like JSON
-      if (textData.startsWith("{") || textData.startsWith("[")) {
-        data = JSON.parse(textData);
-      } else {
-        // Plain string payload (like DevTools "Test push")
+  try {
+    if (event.data) {
+      const textData = event.data.text();
+      console.log("[SW] Raw push payload:", textData);
+
+      try {
+        data = JSON.parse(textData); // try JSON
+      } catch (e) {
+        console.warn("[SW] Payload was not JSON, using plain text");
         data = { title: "Notification", message: textData };
       }
-    } catch (err) {
-      console.error("❌ Failed to parse push payload:", err);
-      data = { title: "Notification", message: textData };
+    } else {
+      console.warn("[SW] No data in push event");
+      data = { title: "Notification", message: "No payload" };
     }
+  } catch (err) {
+    console.error("[SW] Error parsing push event:", err);
   }
 
-  const title = data.title || "Taskly";
+  const title = data.title || "Notification";
   const options = {
-    body: data.message || "You have a new notification",
-    icon: "/images-removebg-preview.png",
-    badge: "/images-removebg-preview.png",
-    tag: data.tag || Date.now(),
-    requireInteraction: data.requireInteraction ?? false,
-    silent: false,
+    body: data.message || "You have a new message",
+    icon: "/icon.png",
+    badge: "/badge.png",
   };
+
+  console.log("[SW] Showing notification:", title, options);
 
   event.waitUntil(self.registration.showNotification(title, options));
 });
