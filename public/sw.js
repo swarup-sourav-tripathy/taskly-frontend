@@ -1,5 +1,3 @@
-import { API_BASE_URL } from "../src/lib/constant";
-
 self.addEventListener("push", (event) => {
   let data = {};
   if (event.data) {
@@ -18,7 +16,7 @@ self.addEventListener("push", (event) => {
     }
   }
 
-  const title = data.title || "Tasklyyy";
+  const title = data.title || "Taskly";
   const options = {
     body: data.message || "You have a new notification",
     icon: "/images-removebg-preview.png",
@@ -35,6 +33,6 @@ self.addEventListener("push", (event) => {
 self.addEventListener("notificationclick", (event) => {
   event.notification.close();
   event.waitUntil(
-    clients.openWindow(`${API_BASE_URL}/todo`) // Change this path if needed
+    clients.openWindow(`https://tasklyyy.netlify.app/todo`) // Change this path if needed
   );
 });
