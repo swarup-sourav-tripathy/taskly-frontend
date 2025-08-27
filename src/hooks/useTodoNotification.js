@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { useUser } from "@clerk/clerk-react";
 import useToken from "./useToken";
 import { API_BASE_URL } from "@/lib/constant";
+import { urlBase64ToUint8Array } from "@/utils/vapid";
 
 export const useTodoNotifications = () => {
   const { user } = useUser();
@@ -22,6 +23,29 @@ export const useTodoNotifications = () => {
 
       const token = await getToken();
       if (!token) return console.error("❌ No Clerk token available");
+
+      try {
+        const reg = await navigator.serviceWorker.register("/sw.js");
+        console.log("✅ Service worker registered");
+
+        const subscription = await reg.pushManager.subscribe({
+          userVisibleOnly: true,
+          applicationServerKey: urlBase64ToUint8Array(
+            import.meta.env.VITE_VAPID_PUBLIC_KEY
+          ),
+        });
+
+        // Send subscription to backend
+        await fetch(`${API_BASE_URL}/api/v1/push/subscribe?token=${token}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(subscription),
+        });
+
+        console.log("✅ Push subscription sent");
+      } catch (err) {
+        console.error("❌ Push registration failed:", err);
+      }
 
       eventSource = new EventSource(
         `${API_BASE_URL}/api/v1/taskly/sse/notifications?token=${token}`,
