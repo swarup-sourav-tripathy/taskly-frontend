@@ -8,7 +8,7 @@ self.addEventListener("push", (event) => {
       console.log("[SW] Raw push payload:", textData);
 
       try {
-        data = JSON.parse(textData); // try JSON
+        data = JSON.parse(textData); // ✅ always works with our backend
       } catch (e) {
         console.warn("[SW] Payload was not JSON, using plain text");
         data = { title: "Notification", message: textData };
@@ -19,6 +19,7 @@ self.addEventListener("push", (event) => {
     }
   } catch (err) {
     console.error("[SW] Error parsing push event:", err);
+    data = { title: "Notification", message: "Parsing error" };
   }
 
   const title = data.title || "Notification";
@@ -33,10 +34,9 @@ self.addEventListener("push", (event) => {
   event.waitUntil(self.registration.showNotification(title, options));
 });
 
-// Optional: handle click
 self.addEventListener("notificationclick", (event) => {
   event.notification.close();
   event.waitUntil(
-    clients.openWindow(`https://tasklyyy.netlify.app/todo`) // Change this path if needed
+    clients.openWindow("https://tasklyyy.netlify.app/todo")
   );
 });
