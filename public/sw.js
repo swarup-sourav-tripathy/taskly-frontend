@@ -27,8 +27,8 @@ self.addEventListener("push", (event) => {
   const title = data.title || "Notification";
   const options = {
     body: data.message || "You have a new message",
-    icon: "/icon.png",
-    badge: "/badge.png",
+    icon: "/images-removebg-preview.png",
+    badge: "/images-removebg-preview.png",
   };
 
   console.log("[SW] Showing notification:", title, options);
