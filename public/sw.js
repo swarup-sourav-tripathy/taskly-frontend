@@ -1,3 +1,5 @@
+import API_BASE_URL from "../src/lib/constant.js";
+
 self.addEventListener("push", (event) => {
   if (!event.data) return;
 
@@ -16,6 +18,6 @@ self.addEventListener("push", (event) => {
 self.addEventListener("notificationclick", (event) => {
   event.notification.close();
   event.waitUntil(
-    clients.openWindow("/todo") // adjust to your app route
+    clients.openWindow(`${API_BASE_URL}/todo`) // adjust to your app route
   );
 });
