@@ -25,8 +25,12 @@ export const useTodoNotifications = () => {
       if (!token) return console.error("❌ No Clerk token available");
 
       try {
-        const reg = await navigator.serviceWorker.register("/sw.js");
+        await navigator.serviceWorker.register("/sw.js");
         console.log("✅ Service worker registered");
+
+        // Wait until it's fully active
+        const reg = await navigator.serviceWorker.ready;
+        console.log("✅ Service Worker ready:", reg);
 
         const subscription = await reg.pushManager.subscribe({
           userVisibleOnly: true,
