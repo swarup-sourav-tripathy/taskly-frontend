@@ -2,11 +2,20 @@ import { API_BASE_URL } from "../src/lib/constant";
 
 self.addEventListener("push", (event) => {
   let data = {};
-  try {
-    data = event.data ? JSON.parse(event.data.text()) : {};
-  } catch (err) {
-    // If payload is plain text (like DevTools test), wrap it
-    data = { title: "Notification", message: event.data.text() };
+  if (event.data) {
+    const textData = event.data.text();
+    try {
+      // Try parse JSON if payload looks like JSON
+      if (textData.startsWith("{") || textData.startsWith("[")) {
+        data = JSON.parse(textData);
+      } else {
+        // Plain string payload (like DevTools "Test push")
+        data = { title: "Notification", message: textData };
+      }
+    } catch (err) {
+      console.error("❌ Failed to parse push payload:", err);
+      data = { title: "Notification", message: textData };
+    }
   }
 
   const title = data.title || "Tasklyyy";
