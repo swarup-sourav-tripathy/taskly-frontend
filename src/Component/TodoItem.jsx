@@ -407,7 +407,14 @@ function TodoItem({ todo, initialTodos, refreshTodos }) {
             {/* Main Todo Content Row */}
             <div className="flex items-center gap-x-2 sm:gap-x-3 flex-1 lg:min-w-0">
                 {/* Drag Handle */}
-                <button {...attributes} {...listeners} className="drag-handle p-1 sm:p-2 cursor-grab active:cursor-grabbing">
+                <button
+                    {...attributes}
+                    {...listeners}
+                    className="drag-handle p-1 sm:p-2 cursor-grab active:cursor-grabbing"
+                    aria-label="Drag to reorder"
+                    type="button"
+                    style={{ touchAction: 'none', WebkitUserDrag: 'none', userSelect: 'none' }}
+                >
                     🟰
                 </button>
 

@@ -97,3 +97,14 @@
 .dialog-content {
   @apply bg-background border border-border shadow-lg;
 }
+
+/* Drag handle: ensure touch events are delivered to dnd-kit on mobile
+   - touch-action: none prevents the browser from handling touch gestures (scroll) on the handle
+   - user-select / -webkit-user-drag reduce accidental selection/dragging
+   - -webkit-tap-highlight-color removes the highlight on mobile webkit browsers */
+.drag-handle {
+  touch-action: none;
+  -webkit-user-drag: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}

@@ -62,7 +62,14 @@ function SubTodoItem({ subTodo, todoId, initialSubTodos, refreshSubTodos }) {
             ref={setNodeRef}
             style={style}
         >
-            <button {...attributes} {...listeners} className="drag-handle p-2">
+            <button
+                {...attributes}
+                {...listeners}
+                className="drag-handle p-2"
+                aria-label="Drag to reorder"
+                type="button"
+                style={{ touchAction: 'none', WebkitUserDrag: 'none', userSelect: 'none' }}
+            >
                 🟰
             </button>
 
