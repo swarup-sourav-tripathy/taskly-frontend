@@ -79,6 +79,41 @@ if (!PUBLISHABLE_KEY) {
   throw new Error('Add your Clerk Publishable Key to the .env.local file')
 }
 
+// Register service worker globally (works even when tab is closed)
+console.log('🚀 Starting Service Worker registration...');
+
+if ('serviceWorker' in navigator) {
+  console.log('✅ Service Worker API is supported');
+  
+  // Register immediately instead of waiting for load event
+  const registerServiceWorker = async () => {
+    try {
+      console.log('📝 Attempting to register service worker...');
+      const registration = await navigator.serviceWorker.register('/sw.js');
+      console.log('✅ Global Service Worker registered:', registration);
+      
+      // Handle updates
+      registration.addEventListener('updatefound', () => {
+        console.log('🔄 Service Worker update found');
+      });
+      
+      return registration;
+    } catch (error) {
+      console.error('❌ Service Worker registration failed:', error);
+      throw error;
+    }
+  };
+
+  // Try to register immediately
+  registerServiceWorker().catch(() => {
+    // If immediate registration fails, try again after page load
+    console.log('🔄 Retrying service worker registration after page load...');
+    window.addEventListener('load', registerServiceWorker);
+  });
+} else {
+  console.warn('⚠️ Service Worker API not supported in this browser');
+}
+
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
     <ThemeProvider>

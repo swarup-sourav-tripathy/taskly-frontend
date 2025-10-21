@@ -80,7 +80,7 @@ function StarredTodo() {
                     <h1 className="text-2xl font-bold text-center mb-8 mt-2">Starred Todos</h1>
                     <div className="flex flex-wrap gap-y-3">
                         <DndContext sensors={sensors} onDragEnd={handleDragEnd} collisionDetection={closestCorners}>
-                            <SortableContext items={starredTodos || []} strategy={verticalListSortingStrategy}>
+                            <SortableContext items={(starredTodos || []).map(todo => todo.id)} strategy={verticalListSortingStrategy}>
                                 {isLoading ? (
                                     <>
                                         <Skeleton className="md:h-[40px] md:w-[600px] h-[80px] w-[600px] rounded-md" />

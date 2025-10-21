@@ -77,8 +77,15 @@ function Todo() {
                         Manage Your Tasks
                     </h1>
                     <div className="flex flex-wrap justify-center items-center gap-y-2 sm:gap-y-3">
-                        <DndContext sensors={sensors} onDragEnd={handleDragEnd} collisionDetection={closestCorners}>
-                            <SortableContext items={optimisticTodos} strategy={verticalListSortingStrategy}>
+                        <DndContext 
+                            sensors={sensors} 
+                            onDragEnd={handleDragEnd} 
+                            collisionDetection={closestCorners}
+                        >
+                            <SortableContext 
+                                items={optimisticTodos.map(todo => todo.id)} 
+                                strategy={verticalListSortingStrategy}
+                            >
                                 {
                                     isLoading ? <>
                                         <Skeleton className="md:h-[40px] md:w-[600px] h-[80px] w-[600px] rounded-md" />

@@ -406,8 +406,8 @@ function TodoItem({ todo, initialTodos, refreshTodos }) {
         >
             {/* Main Todo Content Row */}
             <div className="flex items-center gap-x-2 sm:gap-x-3 flex-1 lg:min-w-0">
-                {/* Drag Handle - Hidden on mobile and tablet */}
-                <button {...attributes} {...listeners} className="drag-handle p-1 sm:p-2 lg:block">
+                {/* Drag Handle */}
+                <button {...attributes} {...listeners} className="drag-handle p-1 sm:p-2 cursor-grab active:cursor-grabbing">
                     🟰
                 </button>
 

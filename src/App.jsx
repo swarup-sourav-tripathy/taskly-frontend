@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import React from "react";
 import "./App.css";
 import { SidebarProvider, SidebarTrigger } from "./components/ui/sidebar.jsx";
 import { AppSidebar } from "./Component/AppSidebar.jsx";
@@ -23,6 +24,7 @@ import {
 } from "@/components/ui/dropdown-menu"
 import { useTheme } from "@/components/theme-provider"
 import { useTodoNotifications } from "./hooks/useTodoNotification";
+
 
 function App() {
 
@@ -77,6 +79,26 @@ function App() {
               </div>
 
               <div className="flex items-center gap-2 sm:gap-4 shrink-0">
+                {/* Connection Status Indicator */}
+                <SignedIn>
+                  <div className="flex items-center gap-1">
+                    <div 
+                      id="heartbeat-indicator"
+                      className="w-2 h-2 bg-green-500 rounded-full opacity-30 transition-all duration-200"
+                      title="Connection Status"
+                    />
+                    <span className="text-xs text-gray-500 hidden lg:block">Live</span>
+                    <span id="heartbeat-time" className="text-xs text-gray-400 hidden xl:block"></span>
+                    <div 
+                      id="sw-status"
+                      className="text-xs px-2 py-1 rounded bg-gray-100 text-gray-600"
+                      title="Service Worker Status"
+                    >
+                      SW Loading...
+                    </div>
+                  </div>
+                </SignedIn>
+                
                 <SignedOut>
                   <SignInButton className="text-gray-600 hover:underline text-sm sm:text-base" />
                 </SignedOut>
